@@ -4,7 +4,7 @@ import { ArrowUpRight, BriefcaseBusiness, Check, ChevronRight, CircleHelp, FileT
 import './style.css';
 
 const examples = {
-  resume: \`Rashi Dolekar
+  resume: `Rashi Dolekar
 Computer Science Engineering Student | AI & Machine Learning
 
 SUMMARY
@@ -21,8 +21,8 @@ StudyOS — Student Productivity Dashboard
 Developed a responsive dashboard with task planning, subject progress, focus timer and browser-based local storage.
 
 EDUCATION
-B.Tech Computer Science Engineering — AI & Machine Learning\`,
-  job: \`Frontend Developer Intern
+B.Tech Computer Science Engineering — AI & Machine Learning`,
+  job: `Frontend Developer Intern
 We are looking for a curious developer to help build responsive web applications.
 
 Requirements:
@@ -33,7 +33,7 @@ Requirements:
 - Basic knowledge of testing and accessibility
 - Good communication and problem solving skills
 
-Nice to have: Node.js, Tailwind CSS, Vite and experience working in an Agile team.\`
+Nice to have: Node.js, Tailwind CSS, Vite and experience working in an Agile team.`
 };
 
 function App() {
@@ -83,7 +83,7 @@ function App() {
         {error&&<div className="error-message" role="alert"><CircleHelp size={16}/>{error}</div>}
         </form>
       </section>
-      {result&&<section className="results-section" id="results"><div className="results-heading"><div><div className="eyebrow">YOUR ANALYSIS</div><h2>A clearer picture<br/><em>starts here.</em></h2></div><span className="mode-pill">{result.mode==='ai'?'✦ AI-assisted analysis':'● Demo analysis'}</span></div><div className="results-grid"><div className="result-score"><span className="result-label">ROLE ALIGNMENT SCORE</span><div className="big-score">{result.score}<small>/100</small></div><div className="score-bar"><span style={{width:\`\${result.score}%\`}}/></div><p>{result.summary}</p><small className="disclaimer">An indicative keyword and structure estimate, not a prediction of hiring outcomes.</small></div><div className="result-skills"><div className="skill-column"><h3><Check size={16}/> Skills found</h3>{(result.matchedSkills||[]).length?result.matchedSkills.map(s=><span className="skill-tag matched" key={s}>{s}</span>):<p className="empty-state">No overlapping keywords detected yet.</p>}</div><div className="skill-column"><h3><Target size={16}/> Skills to address</h3>{(result.missingSkills||[]).length?result.missingSkills.map(s=><span className="skill-tag missing" key={s}>{s}</span>):<p className="empty-state">No missing role keywords detected.</p>}</div></div><div className="suggestions-card"><h3><Sparkles size={17}/> Your next best moves</h3><ol>{(result.suggestions||[]).map((s,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span>{s}</li>)}</ol>{result.strengths?.length>0&&<><h3 className="extra-heading">What already stands out</h3><ul>{result.strengths.map((s,i)=><li key={i}>{s}</li>)}</ul></>}{result.interviewTopics?.length>0&&<><h3 className="extra-heading">Topics to prepare</h3><ul>{result.interviewTopics.map((s,i)=><li key={i}>{s}</li>)}</ul></>}</div></div><div className="results-footnote">{result.aiNote||'Demo mode uses local keyword matching. Add a Gemini API key on your own server for AI-generated coaching.'}</div></section>}
+      {result&&<section className="results-section" id="results"><div className="results-heading"><div><div className="eyebrow">YOUR ANALYSIS</div><h2>A clearer picture<br/><em>starts here.</em></h2></div><span className="mode-pill">{result.mode==='ai'?'✦ AI-assisted analysis':'● Demo analysis'}</span></div><div className="results-grid"><div className="result-score"><span className="result-label">ROLE ALIGNMENT SCORE</span><div className="big-score">{result.score}<small>/100</small></div><div className="score-bar"><span style={{width:`${result.score}%`}}/></div><p>{result.summary}</p><small className="disclaimer">An indicative keyword and structure estimate, not a prediction of hiring outcomes.</small></div><div className="result-skills"><div className="skill-column"><h3><Check size={16}/> Skills found</h3>{(result.matchedSkills||[]).length?result.matchedSkills.map(s=><span className="skill-tag matched" key={s}>{s}</span>):<p className="empty-state">No overlapping keywords detected yet.</p>}</div><div className="skill-column"><h3><Target size={16}/> Skills to address</h3>{(result.missingSkills||[]).length?result.missingSkills.map(s=><span className="skill-tag missing" key={s}>{s}</span>):<p className="empty-state">No missing role keywords detected.</p>}</div></div><div className="suggestions-card"><h3><Sparkles size={17}/> Your next best moves</h3><ol>{(result.suggestions||[]).map((s,i)=><li key={i}><span>{String(i+1).padStart(2,'0')}</span>{s}</li>)}</ol>{result.strengths?.length>0&&<><h3 className="extra-heading">What already stands out</h3><ul>{result.strengths.map((s,i)=><li key={i}>{s}</li>)}</ul></>}{result.interviewTopics?.length>0&&<><h3 className="extra-heading">Topics to prepare</h3><ul>{result.interviewTopics.map((s,i)=><li key={i}>{s}</li>)}</ul></>}</div></div><div className="results-footnote">{result.aiNote||'Demo mode uses local keyword matching. Add a Gemini API key on your own server for AI-generated coaching.'}</div></section>}
       <section className="how-section" id="how"><div className="eyebrow">A SIMPLE PROCESS</div><h2>Less guessing.<br/><em>More direction.</em></h2><div className="how-grid"><article><span>01</span><div className="how-icon"><FileText/></div><h3>Bring your resume</h3><p>Paste your resume or upload a PDF, DOCX or TXT file.</p></article><article><span>02</span><div className="how-icon"><Target/></div><h3>Choose a role</h3><p>Add the job description you’re preparing to apply for.</p></article><article><span>03</span><div className="how-icon"><Gauge/></div><h3>Get your direction</h3><p>Review matched skills, missing keywords and practical next steps.</p></article></div></section>
       <section className="closing" id="about"><div className="closing-orb">✳</div><div><div className="eyebrow">YOUR CAREER, YOUR NEXT CHAPTER</div><h2>Apply with<br/><em>more intention.</em></h2><p>Good applications start with knowing what to improve. Make your next move count.</p><a className="primary-btn" href="#analyzer">Start your analysis <ArrowUpRight size={17}/></a></div></section>
     </main>
