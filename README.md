@@ -1,5 +1,9 @@
 # HireSense — Resume & Job Match Analyzer
 
+![Desktop preview](screenshots/desktop.png)
+
+[View mobile preview](screenshots/mobile.png)
+
 HireSense is a full-stack career-preparation tool that compares resume text with a target job description, identifies overlapping and missing skills, and suggests practical improvements.
 
 ## Features
