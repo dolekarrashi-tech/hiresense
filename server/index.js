@@ -16,7 +16,7 @@ const skillBank = [
   'javascript','typescript','react','node.js','express','python','java','c++','sql','postgresql','mongodb','html','css','tailwind','git','github','rest api','graphql','docker','aws','azure','machine learning','deep learning','data analysis','pandas','numpy','scikit-learn','tensorflow','pytorch','figma','agile','communication','problem solving','leadership','excel','power bi','tableau','linux','testing','jest','vite','next.js'
 ];
 const normalize = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim();
-const extractSkills = (text) => skillBank.filter(skill => new RegExp(\`(^|[^a-z0-9+#.])\${skill.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&')}([^a-z0-9+#.]|$)\`, 'i').test(text));
+const extractSkills = (text) => skillBank.filter(skill => new RegExp(`(^|[^a-z0-9+#.])${skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9+#.]|$)`, 'i').test(text));
 function localAnalysis(resume, job) {
   const resumeSkills = extractSkills(resume);
   const jobSkills = extractSkills(job);
@@ -31,9 +31,9 @@ function localAnalysis(resume, job) {
   if (!normalize(resume).includes('project')) suggestions.push('Add a Projects section with 2–3 relevant projects, your role, tools used and what you built.');
   if (!normalize(resume).includes('github') && /developer|engineer|software|frontend|backend/i.test(job)) suggestions.push('Include a GitHub or portfolio link so reviewers can inspect your work.');
   if (resume.length < 900) suggestions.push('Your resume text looks brief. Add relevant coursework, projects, internships or technical details where appropriate.');
-  if (missing.length) suggestions.push(\`Prioritise evidence for \${missing.slice(0, 4).join(', ')}. Build a small project or add a truthful example demonstrating each skill.\`);
+  if (missing.length) suggestions.push(`Prioritise evidence for ${missing.slice(0, 4).join(', ')}. Build a small project or add a truthful example demonstrating each skill.`);
   if (!suggestions.length) suggestions.push('Your resume covers many of the role keywords. Improve clarity by quantifying outcomes and tailoring the top summary to this role.');
-  return { score, matchedSkills: matched, missingSkills: missing, resumeSkills, jobSkills, suggestions, summary: \`Your resume matches \${matched.length} of \${jobSkills.length} detected role skills. This is a keyword-based estimate, not a hiring prediction.\`, mode: 'demo' };
+  return { score, matchedSkills: matched, missingSkills: missing, resumeSkills, jobSkills, suggestions, summary: `Your resume matches ${matched.length} of ${jobSkills.length} detected role skills. This is a keyword-based estimate, not a hiring prediction.`, mode: 'demo' };
 }
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', aiEnabled: Boolean(process.env.GEMINI_API_KEY) }));
@@ -60,11 +60,11 @@ app.post('/api/analyze', async (req, res) => {
     try {
       const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
       const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
-      const prompt = \`You are a careful career coach. Compare this resume to this job description. Return valid JSON only with keys: summary (2 sentences), strengths (array of 3 concise strings), suggestions (array of 4 actionable strings), interviewTopics (array of 3 strings). Do not invent experience or claim the candidate is guaranteed to be hired.
+      const prompt = `You are a careful career coach. Compare this resume to this job description. Return valid JSON only with keys: summary (2 sentences), strengths (array of 3 concise strings), suggestions (array of 4 actionable strings), interviewTopics (array of 3 strings). Do not invent experience or claim the candidate is guaranteed to be hired.
 RESUME:
-\${resume.slice(0, 12000)}
+${resume.slice(0, 12000)}
 JOB DESCRIPTION:
-\${jobDescription.slice(0, 8000)}\`;
+${jobDescription.slice(0, 8000)}`;
       const response = await model.generateContent(prompt);
       const raw = response.response.text().replace(/^```json\s*/i, '').replace(/```$/, '').trim();
       const ai = JSON.parse(raw);
@@ -77,4 +77,4 @@ JOB DESCRIPTION:
 });
 
 const port = process.env.PORT || 4000;
-app.listen(port, () => console.log(\`HireSense API running at http://localhost:\${port}\`));
+app.listen(port, () => console.log(`HireSense API running at http://localhost:${port}`));
